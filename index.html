@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="initial-scale=1, minimum-scale=1, maximum-scale=5, user-scalable=no, width=device-width" name="viewport">
+    <title>Ibn store - Product Post Generator</title>
+    <meta content="Tool for Creating Product Post Templates for Blogger Online Store from Temabanua" name="description">
+    <!-- Favicon -->
+    <link href="//blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjILqS0cMcfWsI01bWHguewrN9NqmyYbO_RrsEnPSnCZYJKhzvDHpoUQckWhCrPW9EUDgArSB8UwAxQUZPZhpus4XDlLw-5vBwtbrLn4QX_UmX6l-gkO6XqP7fM11r3iEy2OCRgVSaKmUd8wUzMj_mDLprYwmZL19_QPl0hzpl0FVMoDr7M_du3wkOh799I/s0/temabanua-favicon.ico" rel="shortcut icon" type="image/x-icon">
+    <link href="//blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEitGDdzS8qlfwBqKxBkeL_9rjku73Ch_vgomXDrljG8Fcnw3wtTG1u5AzORxX4zKwlVqHBtIrOJJVENyzW7XzY8XqNv8CyvfJoZy88uERxtYURTZSFw5bRa5xi7XzaNNhbepJAgx38cFAaDl6JNrsDCLxiGZFv7DbElCFWpjDsoZ31KwOmXgwwaZta0BpCS/s32/temabanua-favicon.png" rel="icon" sizes="32x32" type="image/png">
+    <link href="//blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEitGDdzS8qlfwBqKxBkeL_9rjku73Ch_vgomXDrljG8Fcnw3wtTG1u5AzORxX4zKwlVqHBtIrOJJVENyzW7XzY8XqNv8CyvfJoZy88uERxtYURTZSFw5bRa5xi7XzaNNhbepJAgx38cFAaDl6JNrsDCLxiGZFv7DbElCFWpjDsoZ31KwOmXgwwaZta0BpCS/s16/temabanua-favicon.png" rel="icon" sizes="16x16" type="image/png">
+
+    <style>
+        /* ========== NORMALIZE & BASE ========== */
+        html{line-height:1.15;-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%}body{margin:0}article,aside,footer,header,nav,section{display:block}h1{font-size:2em;margin:.67em 0}figcaption,figure,main{display:block}figure{margin:1em 40px}hr{box-sizing:content-box;height:0;overflow:visible}pre{font-family:monospace,monospace;font-size:1em}a{background-color:transparent;-webkit-text-decoration-skip:objects}abbr[title]{border-bottom:none;text-decoration:underline;text-decoration:underline dotted}b,strong{font-weight:bolder}code,kbd,samp{font-family:monospace,monospace;font-size:1em}dfn{font-style:italic}mark{background-color:#ff0;color:#000}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}audio,video{display:inline-block}audio:not([controls]){display:none;height:0}img{border-style:none}svg:not(:root){overflow:hidden}button,input,optgroup,select,textarea{font-family:sans-serif;font-size:100%;line-height:1.15;margin:0}button,input{overflow:visible}button,select{text-transform:none}[type=reset],[type=submit],button,html [type=button]{-webkit-appearance:button}[type=button]::-moz-focus-inner,[type=reset]::-moz-focus-inner,[type=submit]::-moz-focus-inner,button::-moz-focus-inner{border-style:none;padding:0}[type=button]:-moz-focusring,[type=reset]:-moz-focusring,[type=submit]:-moz-focusring,button:-moz-focusring{outline:1px dotted ButtonText}fieldset{padding:.35em .75em .625em}legend{box-sizing:border-box;color:inherit;display:table;max-width:100%;padding:0;white-space:normal}progress{display:inline-block;vertical-align:baseline}textarea{overflow:auto}[type=checkbox],[type=radio]{box-sizing:border-box;padding:0}[type=number]::-webkit-inner-spin-button,[type=number]::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}[type=search]::-webkit-search-cancel-button,[type=search]::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}details,menu{display:block}summary{display:list-item}canvas{display:inline-block}template{display:none}[hidden]{display:none}.async-hide{opacity:0!important}*:focus{outline:none}html{box-sizing:border-box;font-size:14px;font-family:'Open Sauce One',sans-serif}*,*::before,*::after{box-sizing:inherit}::-webkit-input-placeholder{color:rgba(0,0,0,.26)}::-moz-placeholder{color:rgba(0,0,0,.26)}:-ms-input-placeholder{color:rgba(0,0,0,.26)}:-moz-placeholder{color:rgba(0,0,0,.26)}input[type='text'],textarea,select,.input{-webkit-appearance:none}[type='search']{-webkit-appearance:none;outline-offset:0}input[type='number']::-webkit-inner-spin-button,input[type='number']::-webkit-outer-spin-button{-webkit-appearance:none;margin:.25em}a{color:#03AC0E;text-decoration:none}
+
+        @font-face{font-family:'Open Sauce One';font-weight:400;font-style:normal;font-display:swap;src:local('Open Sauce One Regular'),url('https://assets.tokopedia.net/asts/unify/fonts/OpenSauceOne-Regular.woff2') format('woff2');}
+        @font-face{font-family:'Open Sauce One';font-weight:700;font-style:normal;font-display:swap;src:local('Open Sauce One ExtraBold'),url('https://assets.tokopedia.net/asts/unify/fonts/OpenSauceOne-ExtraBold.woff2') format("woff2");}
+
+        body{
+            font-family:'Open Sauce One',sans-serif;
+            font-size:13px;
+            line-height:22px;
+            color:#606060;
+            background-color:#f8f9fa;
+        }
+
+        /* ========== LAYOUT ========== */
+        #wrapper{
+            max-width:1200px;
+            width:100%;
+            margin:0 auto;
+            padding:20px 16px;
+        }
+        .sectionCSS{margin:16px 0}
+        .sectionCSS a{font-weight:700;font-size:.857143rem}
+        .sectionFLEX{display:flex;flex-wrap:wrap}
+
+        /* Notice box */
+        .noteBG{
+            display:flex;flex:1 0 100%;flex-wrap:wrap;
+            align-items:center;color:#212121;
+            background-color:#ebfffe;padding:12px;
+            border:1px solid #70eafa;border-radius:8px;
+        }
+        .noteICON{margin-right:14px;width:24px;flex-shrink:0;}
+        .noteCSS p{font-size:1rem;line-height:22px;margin:0;padding:0;font-weight:400}
+
+        /* Card style */
+        .shadowCSS{
+            display:block;position:relative;padding:24px;
+            border-radius:8px;
+            box-shadow:0 1px 6px 0 rgba(49,53,59,0.12);
+            background-color:#fff;cursor:default;
+        }
+
+        /* Typography */
+        .FT,.MJ,.JR{
+            display:block;position:relative;font-weight:800;
+            font-family:"Open Sauce One","Nunito Sans",-apple-system,sans-serif;
+            font-size:1.14286rem;line-height:20px;letter-spacing:0;
+            color:var(--color-text-high,rgba(49,53,59,0.96));text-decoration:initial;
+        }
+        .JR{margin:22px 0 48px}
+        .MJ{margin:0 0 12px}
+        .FT{margin:0 0 8px}
+        .WJ{
+            font-style:normal;font-weight:800;margin-left:8px;
+            padding:2px 4px;height:20px;background:#f3f4f5;
+            border-radius:3px;font-size:11px;line-height:16px;
+            color:#9fa6b0;display:inline-flex;align-items:center;
+            justify-content:center;white-space:nowrap;
+            min-width:55px;
+        }
+
+        /* ========== IMAGE UPLOAD ========== */
+        .textNOTE{flex:1 1 250px;max-width:300px;margin-bottom:20px;}
+        .imgNOTE{flex:3 1 400px;margin-left:0;}
+
+        #url-gambar-input{
+            display:flex;flex-wrap:wrap;gap:12px;padding:0;
+            justify-content:flex-start;
+        }
+        #url-gambar-input .new-input{flex:1 1 130px;min-width:130px;max-width:160px;}
+        #url-gambar-input input{
+            text-align:center;box-sizing:border-box;border-radius:8px;
+            width:100%;height:140px;margin:0;
+            cursor:pointer;border:2px dashed #dbdee2;
+            transition:all .25s ease 0s;padding:8px;
+        }
+        #url-gambar-input input:hover{border-color:#03ac0e}
+        #url-gambar-input:hover input::placeholder{color:#03ac0e}
+        #url-gambar-input input::placeholder{font-size:.9rem;color:rgba(49,53,59,0.68)}
+
+        .addBTN{text-align:center;padding-bottom:16px;width:100%}
+
+        /* ========== TEXT FIELDS ========== */
+        .inTEXT{
+            display:flex;flex-direction:column;
+            padding-right:20px;flex:1 1 250px;
+            max-width:320px;margin-bottom:16px;
+        }
+        .toTEXT{font-weight:800;font-size:1rem;color:#31353b;padding-bottom:8px;}
+        .btTEXT{font-size:.857143rem;line-height:18px;color:#31353b;white-space:pre-wrap;}
+
+        .klTEXT{flex:3 1 400px;min-width:280px;}
+        .klTEXT > textarea{
+            width:100%;outline:0;resize:vertical;
+            color:#31353B;border:1px solid #E5E7E9;
+            border-radius:8px;padding:8px 12px;min-height:120px;
+            font-size:13px;line-height:1.5;
+        }
+        .textHH{font-size:.857143rem;color:rgba(49,53,59,0.68);display:flex;justify-content:space-between;}
+
+        /* ========== VARIANTS ========== */
+        .varianQ{border-top:1px solid #e5e7e9;padding:24px 0;margin-top:24px;}
+        .none{display:none}
+        .input-collection{height:0;overflow:hidden;transition:all .3s;visibility:hidden;opacity:0;}
+        .hidden{visibility:hidden;opacity:0}
+
+        .sJ{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+        .BTl{padding:0}
+        .btnH{
+            display:inline-block;text-align:center;
+            background-color:transparent;border:1px solid #03ac0e;
+            border-radius:8px;color:#03ac0e;cursor:pointer;
+            font-weight:700;font-size:.857143rem;height:40px;
+            line-height:40px;padding:0 16px;transition:background-color 300ms;
+            white-space:nowrap;
+        }
+        .btnH:hover{background-color:#e8f5e9;}
+        .inBorder{border-top:1px dashed #e5e7e9;margin:20px 0;}
+
+        /* Size/color rows */
+        .bF{
+            display:flex;align-items:center;height:40px;
+            border-radius:8px;border:1px solid #e5e7e9;
+            background:#fff;margin-bottom:12px;flex:1 1 auto;min-width:0;
+        }
+        .bF input{
+            flex:1 1 auto;min-width:0;border:0;outline:0;padding:8px 12px;
+            font-size:14px;background:transparent;color:rgba(49,53,59,0.96);
+        }
+        .cRP, .bCM{
+            font-size:14px;font-weight:800;line-height:20px;
+            background-color:#f3f4f5;color:rgba(49,53,59,0.68);
+            display:flex;align-items:center;padding:0 12px;align-self:stretch;
+            white-space:nowrap;min-width:45px;justify-content:center;
+        }
+        .pLE{margin-left:16px;flex:1 1 auto;}
+
+        .tQ{flex:3 1 400px;min-width:250px;}
+        .tsC{border-radius:8px;border:1px solid #e5e7e9;overflow:hidden;}
+        .tsC textarea{
+            background:transparent;border:0;width:100%;outline:0;
+            resize:vertical;padding:8px 12px;font-family:monospace;font-size:13px;
+        }
+
+        /* Warning footer note */
+        .fNT{
+            margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;
+            background-color:#fffae6;padding:12px;border:1px solid #ffdd7f;border-radius:8px;
+            color:#212121;
+        }
+        .fNT .noteICON{margin-right:12px;flex-shrink:0;}
+
+        /* Toggle switch */
+        input.status-produk{
+            width:44px;height:24px;background-color:#6c727c;border-radius:15px;
+            position:relative;transition:background 200ms;appearance:none;
+            border:0;outline:0;cursor:pointer;margin:0;flex-shrink:0;
+        }
+        input.status-produk:before{
+            content:"";width:20px;height:20px;background:#fff;border-radius:50%;
+            position:absolute;left:2px;top:2px;transition:transform 200ms;
+        }
+        input.status-produk:checked{background-color:#03ac0e}
+        input.status-produk:checked::before{transform:translateX(100%)}
+        .inOFF{margin-left:12px;font-size:1rem;color:#31353b;}
+
+        /* Generate button */
+        .btnGET{
+            display:flex;justify-content:flex-end;margin:16px 0;
+        }
+        .btnGET button{
+            width:100%;max-width:200px;background-color:#03ac0e;
+            border:0;border-radius:8px;color:#fff;font-weight:700;
+            font-size:.857143rem;height:40px;cursor:pointer;transition:background 300ms;
+        }
+        .btnGET button:hover{background-color:#028a0b;}
+
+        /* Currency selector */
+        .currency-row{
+            display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;
+        }
+        select.currency-select{
+            font-family:inherit;font-size:14px;font-weight:800;
+            padding:8px 12px;border:1px solid #e5e7e9;border-radius:8px;
+            background:#fff;color:rgba(49,53,59,0.96);cursor:pointer;outline:none;
+        }
+        select.currency-select:hover,select.currency-select:focus{border-color:#03ac0e;}
+
+        .inHA{display:flex;align-items:center;gap:8px;margin-bottom:4px;}
+
+        /* Copy button */
+        .copy-btn{
+            background:#03ac0e;color:white;border:none;
+            border-radius:8px;padding:8px 20px;font-weight:700;
+            font-size:.857143rem;cursor:pointer;transition:background 300ms;
+            margin-top:12px;
+        }
+        .copy-btn:hover{background-color:#028a0b;}
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 900px){
+            .textNOTE, .imgNOTE{flex:1 1 100%; max-width:100%; margin-left:0;}
+            .imgNOTE{padding-top:20px;}
+            #url-gambar-input .new-input{flex:1 1 120px; max-width:150px;}
+        }
+        @media (max-width: 768px){
+            #wrapper{padding:16px 12px;}
+            .shadowCSS{padding:20px 16px;}
+            .sectionFLEX{flex-direction:column;}
+            .inTEXT{max-width:100%;padding-right:0;flex:1 1 auto;margin-bottom:12px;}
+            .klTEXT,.tQ{flex:1 1 auto;min-width:100%;width:100%;}
+            .sJ{flex-direction:column;align-items:flex-start;}
+            .BTl{padding-top:0;}
+            .btnGET{justify-content:center;}
+            .btnGET button{max-width:100%;}
+            .bF{margin-bottom:8px;}
+            .pLE{margin-left:12px;}
+            .currency-row{flex-direction:column;align-items:flex-start;}
+            .noteBG{flex-direction:column;align-items:flex-start;}
+            .noteICON{margin-bottom:8px;}
+            #url-gambar-input{justify-content:center;}
+            #url-gambar-input .new-input{flex:1 1 140px; max-width:160px;}
+            .imgNOTE{padding-top:12px;}
+        }
+        @media (max-width: 480px){
+            #url-gambar-input .new-input{flex:1 1 100px; max-width:130px;}
+            #url-gambar-input input{height:120px;}
+            .btnH{width:100%;text-align:center;}
+            .addBTN{padding-bottom:8px;}
+            .fNT{flex-direction:column;align-items:flex-start;}
+        }
+    </style>
+</head>
+<body>
+<div id="wrapper">
+    <!-- Notice -->
+    <div class="sectionCSS">
+        <h2 style="font-weight:800;font-size:1.4rem;margin:0 0 16px;color:rgba(49,53,59,0.96)">Add Product</h2>
+        <div class="noteBG">
+            <div class="noteICON">
+                <svg fill="#28B9E1" height="24" viewBox="0 0 24 24" width="24"><path clip-rule="evenodd" d="M12 2.24A9.75 9.75 0 1 0 21.75 12 9.76 9.76 0 0 0 12 2.24Zm0 18A8.25 8.25 0 1 1 20.25 12 8.26 8.26 0 0 1 12 20.24Zm0-13.45a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm-.527 4.683A.76.76 0 0 1 12 11.25a.76.76 0 0 1 .75.75v4a.75.75 0 1 1-1.5 0v-4a.76.76 0 0 1 .223-.527Z" fill-rule="evenodd"></path></svg>
+            </div>
+            <div class="noteCSS">
+                <p><b>Notice</b></p>
+                <p style="color:rgba(49,53,59,0.68)">Avoid selling counterfeit products or violating Intellectual Property Rights. <a href="https://www.blogger.com/content-policy?hl=en" target="_blank" rel="noopener">Learn More.</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Image URLs -->
+    <div class="sectionCSS shadowCSS">
+        <h4 class="MJ">Upload Product Image URL</h4>
+        <div style="display:flex;align-items:center;margin-bottom:20px;flex-wrap:wrap;">
+            <svg fill="#FFC400" height="24" viewBox="0 0 24 24" width="24"><path clip-rule="evenodd" d="M17 4.28a7.06 7.06 0 0 0-5.13-2A7.26 7.26 0 0 0 4.75 9.6a7.1 7.1 0 0 0 4.5 6.63V17A1.7 1.7 0 0 0 11 18.75h2A1.7 1.7 0 0 0 14.75 17v-.79A7.25 7.25 0 0 0 17 4.28ZM13.75 15l-.5.17V17c0 .18-.06.25-.25.25h-2c-.19 0-.25-.07-.25-.25v-1.86l-.53-.14a5.6 5.6 0 0 1-4-5.38 5.84 5.84 0 0 1 5.67-5.85h.16A5.58 5.58 0 0 1 16 5.36a5.82 5.82 0 0 1 1.75 4.14 5.87 5.87 0 0 1-4 5.5Zm.25 5.25h-4a.75.75 0 1 0 0 1.5h4a.75.75 0 1 0 0-1.5Zm-2-9.31 1.47-1.47a.739.739 0 0 1 1.06 0 .75.75 0 0 1 0 1.06l-2 2a.75.75 0 0 1-1.06 0l-2-2a.75.75 0 0 1 0-1.06.74.74 0 0 1 1.06 0L12 10.94Z" fill-rule="evenodd"></path></svg>
+            <span>To get product image URL, use this method. <strong><a href="https://developer.temabanua.com/2022/09/mengupload-gambar-produk-di-blogger.html" target="_blank" rel="noopener">Learn More.</a></strong></span>
+        </div>
+        <div class="sectionFLEX">
+            <div class="textNOTE">
+                <div class="sectionFLEX" style="align-items:center;">
+                    <h5 class="FT">Product Photo</h5>
+                    <span class="WJ">Required</span>
+                </div>
+                <div class="textFM" style="white-space:normal;">
+                    Image format .jpg .jpeg .png, minimum 400x400px (optimal 600x600px).<br>
+                    Paste up to 5 photo URLs. Include at least 3 attractive photos.
+                </div>
+            </div>
+            <div class="imgNOTE">
+                <div id="url-gambar-input">
+                    <div class="new-input"><input placeholder="Photo URL 1" type="url"></div>
+                    <div class="new-input"><input placeholder="Photo URL 2" type="url"></div>
+                    <div class="new-input"><input placeholder="Photo URL 3" type="url"></div>
+                    <div class="new-input"><input placeholder="Photo URL 4" type="url"></div>
+                    <div class="new-input"><input placeholder="Photo URL 5" type="url"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Details -->
+    <div class="sectionCSS shadowCSS">
+        <h4 class="JR">Product Details</h4>
+        <div class="sectionFLEX" style="margin-bottom:32px;">
+            <div class="inTEXT">
+                <div class="toTEXT">Product Description</div>
+                <div class="btTEXT">Write a detailed description (min. 260 characters). Avoid personal contact info.</div>
+            </div>
+            <div class="klTEXT">
+                <textarea id="deskripsi" placeholder="Men's Sneakers Tokostore Canvas Black C28B..."></textarea>
+                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;">
+                    <p class="textHH">Write min. 260 characters</p>
+                    <p class="textHH" id="descCounter">0/2000</p>
+                </div>
+            </div>
+        </div>
+        <div class="sectionFLEX">
+            <div class="inTEXT">
+                <div class="toTEXT">Additional Information</div>
+                <div class="btTEXT">Add extra info (HTML allowed). <a href="#" target="_blank">Learn More.</a></div>
+            </div>
+            <div class="klTEXT">
+                <textarea id="deskripsi2" placeholder="Additional information..."></textarea>
+                <br>
+                <input checked class="small-checkbox" id="tagbr" type="checkbox">
+                <label for="tagbr">Auto new line to <strong>&lt;br&gt;</strong></label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Variants -->
+    <div class="sectionCSS shadowCSS">
+        <input class="addVar none" id="boxShow" type="checkbox">
+        <div class="sJ">
+            <div>
+                <h4 class="MJ">Product Variants</h4>
+                <div style="font-size:.857143rem;color:rgba(49,53,59,0.68)">Add max 5 options for size/color.</div>
+            </div>
+            <div><label class="btnH" for="boxShow">+ Add Variant</label></div>
+        </div>
+        <div class="varianQ none" id="varianSection">
+            <!-- Size variant -->
+            <input class="inSize input-toggle" id="varian1" type="checkbox">
+            <label class="btnH" for="varian1">+ Add Product Size</label>
+            <div class="input-collection hidden" id="sizeCollection">
+                <div class="sectionFLEX" style="margin-top:16px;">
+                    <div class="inTEXT"><div class="toTEXT">Product Size</div><div class="btTEXT">Enter size options in cm.</div></div>
+                    <div class="klTEXT">
+                        <div id="sizeRows">
+                            <div class="sectionFLEX" style="gap:12px;margin-bottom:8px;">
+                                <div class="bF" style="flex:2;"><input id="SIZE1" placeholder="Size 1" type="text"><div class="bCM">cm</div></div>
+                                <div class="bF" style="flex:1; margin-left:0;"><div class="cRP currency-prefix">$</div><input id="harga-size1" placeholder="0" type="number"></div>
+                            </div>
+                        </div>
+                        <div id="sizeRows2"><div class="sectionFLEX" style="gap:12px;margin-bottom:8px;"><div class="bF" style="flex:2;"><input id="SIZE2" placeholder="Size 2"><div class="bCM">cm</div></div><div class="bF" style="flex:1;"><div class="cRP currency-prefix">$</div><input id="harga-size2" placeholder="0" type="number"></div></div></div>
+                        <div id="sizeRows3"><div class="sectionFLEX" style="gap:12px;margin-bottom:8px;"><div class="bF" style="flex:2;"><input id="SIZE3" placeholder="Size 3"><div class="bCM">cm</div></div><div class="bF" style="flex:1;"><div class="cRP currency-prefix">$</div><input id="harga-size3" placeholder="0" type="number"></div></div></div>
+                        <div id="sizeRows4"><div class="sectionFLEX" style="gap:12px;margin-bottom:8px;"><div class="bF" style="flex:2;"><input id="SIZE4" placeholder="Size 4"><div class="bCM">cm</div></div><div class="bF" style="flex:1;"><div class="cRP currency-prefix">$</div><input id="harga-size4" placeholder="0" type="number"></div></div></div>
+                        <div id="sizeRows5"><div class="sectionFLEX" style="gap:12px;margin-bottom:8px;"><div class="bF" style="flex:2;"><input id="SIZE5" placeholder="Size 5"><div class="bCM">cm</div></div><div class="bF" style="flex:1;"><div class="cRP currency-prefix">$</div><input id="harga-size5" placeholder="0" type="number"></div></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="inBorder"></div>
+            <!-- Color variant -->
+            <input class="inColor input-toggle" id="varian2" type="checkbox">
+            <label class="btnH" for="varian2">+ Add Product Color</label>
+            <div class="input-collection hidden" id="colorCollection">
+                <div class="sectionFLEX" style="margin-top:16px;">
+                    <div class="inTEXT"><div class="toTEXT">Product Color</div><div class="btTEXT">Enter color name exactly. <a href="#" target="_blank">Learn Colors.</a></div></div>
+                    <div class="klTEXT">
+                        <div class="bF"><input id="War1" placeholder="Color 1"></div>
+                        <div class="bF"><input id="War2" placeholder="Color 2"></div>
+                        <div class="bF"><input id="War3" placeholder="Color 3"></div>
+                        <div class="bF"><input id="War4" placeholder="Color 4"></div>
+                        <div class="bF"><input id="War5" placeholder="Color 5"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Price -->
+    <div class="sectionCSS shadowCSS">
+        <h4 class="JR">Product Price</h4>
+        <div class="currency-row">
+            <span style="font-weight:800;color:#31353b;">Currency (display only):</span>
+            <select class="currency-select" id="currencySelector">
+                <option value="USD" selected>USD ($)</option>
+                <option value="TZS">TZS (TSh)</option>
+            </select>
+            <small style="color:#888;">Note: Output code uses numbers only, no currency symbol.</small>
+        </div>
+        <div class="sectionFLEX" style="margin-bottom:32px;">
+            <div class="inTEXT">
+                <div class="inHA"><span>Price</span><span class="WJ">Required</span></div>
+            </div>
+            <div class="tQ">
+                <div class="bF">
+                    <div class="cRP currency-prefix" id="mainCurrencyPrefix">$</div>
+                    <input id="harga" placeholder="Enter price number" type="number">
+                </div>
+            </div>
+        </div>
+        <div class="sectionFLEX">
+            <div class="inTEXT">
+                <div class="inHA">Discount</div>
+                <div class="btTEXT">Add discount percentage (e.g. 12).</div>
+            </div>
+            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;">
+                <input class="inSize input-toggle" id="harga-promo" type="checkbox" style="display:none;">
+                <label class="btnH" for="harga-promo">+ Add Discount</label>
+                <div class="input-collection hidden" id="discountCollection" style="flex:1 1 auto;">
+                    <div class="bF">
+                        <input id="hargapromo" placeholder="0" type="number">
+                        <div class="bCM">%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Management -->
+    <div class="sectionCSS shadowCSS">
+        <h4 class="JR">Product Management</h4>
+        <div class="sectionFLEX" style="align-items:center;flex-wrap:wrap;">
+            <div class="inTEXT">
+                <div class="inHA">Product Status</div>
+                <div class="btTEXT">Inactive products cannot be purchased.</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+                <input class="status-produk" disabled id="stokhabis" style="opacity:.3;cursor:not-allowed;" type="checkbox">
+                <label class="inOFF" for="stokhabis">Out of Stock</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generate Button -->
+    <div class="btnGET">
+        <button id="submit">Generate Code</button>
+    </div>
+
+    <!-- Output Code -->
+    <div class="sectionCSS shadowCSS">
+        <h4 class="JR">Post Code</h4>
+        <div class="sectionFLEX">
+            <div class="inTEXT">
+                <div class="inHA">Copy Code</div>
+                <div class="btTEXT">Copy this code for your product post.</div>
+            </div>
+            <div class="tQ">
+                <div class="tsC">
+                    <textarea id="htmloutput" readonly onclick="this.select()" placeholder="Generated code..."></textarea>
+                </div>
+                <button class="copy-btn" id="copyBtn">📋 Copy Code</button>
+                <div class="fNT">
+                    <div class="noteICON"><svg fill="#FFC400" height="24" viewBox="0 0 24 24" width="24"><path clip-rule="evenodd" d="m21.65 19.63-9-16a.77.77 0 0 0-1.3 0l-9 16A.74.74 0 0 0 3 20.74h18a.74.74 0 0 0 .65-1.11Zm-17.37-.39L12 5.52l7.72 13.72H4.28Zm6.97-8.75V14a.75.75 0 1 0 1.5 0v-3.51a.75.75 0 1 0-1.5 0Zm1.55 6.31a.8.8 0 1 1-1.6 0 .8.8 0 0 1 1.6 0Z" fill-rule="evenodd"></path></svg></div>
+                    <div class="noteCSS"><p>Pay attention to installation instructions. <a href="https://developer.temabanua.com/2023/02/membuat-produk-d.html" target="_blank">Learn More</a></p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Currency handling (visual only, output uses numbers)
+    const currencySelector = document.getElementById('currencySelector');
+    const allCurrencyPrefixes = document.querySelectorAll('.currency-prefix');
+    let currencySymbol = '$';
+
+    function updateCurrencySymbols(){
+        if(currencySelector.value === 'USD'){
+            currencySymbol = '$';
+        } else if(currencySelector.value === 'TZS'){
+            currencySymbol = 'TZS';
+        }
+        allCurrencyPrefixes.forEach(el => el.textContent = currencySymbol);
+        document.getElementById('mainCurrencyPrefix').textContent = currencySymbol;
+    }
+    currencySelector.addEventListener('change', updateCurrencySymbols);
+    updateCurrencySymbols();
+
+    // Toggle helper
+    function toggleCollapse(checkbox, targetId){
+        const target = document.getElementById(targetId);
+        if(!target) return;
+        if(checkbox.checked){
+            target.classList.remove('hidden');
+            target.style.height = target.scrollHeight + 'px';
+            target.style.visibility = 'visible';
+            target.style.opacity = '1';
+        } else {
+            target.classList.add('hidden');
+            target.style.height = '0px';
+            target.style.visibility = 'hidden';
+            target.style.opacity = '0';
+        }
+    }
+
+    // Add variant main toggle
+    const boxShow = document.getElementById('boxShow');
+    const varianSection = document.getElementById('varianSection');
+    boxShow.addEventListener('change', function(){
+        if(this.checked){
+            varianSection.classList.remove('none');
+        } else {
+            varianSection.classList.add('none');
+            document.getElementById('varian1').checked = false;
+            toggleCollapse({checked:false}, 'sizeCollection');
+            document.getElementById('varian2').checked = false;
+            toggleCollapse({checked:false}, 'colorCollection');
+        }
+    });
+
+    document.getElementById('varian1').addEventListener('change', function(){
+        toggleCollapse(this, 'sizeCollection');
+    });
+    document.getElementById('varian2').addEventListener('change', function(){
+        toggleCollapse(this, 'colorCollection');
+    });
+    document.getElementById('harga-promo').addEventListener('change', function(){
+        toggleCollapse(this, 'discountCollection');
+    });
+
+    // Character counter
+    document.getElementById('deskripsi').addEventListener('input', function(){
+        document.getElementById('descCounter').textContent = this.value.length + '/2000';
+    });
+
+    // Generate code – exact output as specified
+    document.getElementById('submit').addEventListener('click', function(){
+        // collect image URLs
+        const imgInputs = document.querySelectorAll('#url-gambar-input input[type="url"]');
+        const images = [];
+        imgInputs.forEach(inp => { 
+            if(inp.value.trim() && inp.value.trim()!=='https://...') images.push(inp.value.trim()); 
+        });
+        
+        const desc = document.getElementById('deskripsi').value.trim();
+        let desc2 = document.getElementById('deskripsi2').value.trim();
+        if(document.getElementById('tagbr').checked) {
+            desc2 = desc2.replace(/\n/g, '<br/>\n');
+        }
+
+        // sizes (only if varian1 checked)
+        const sizes = [];
+        const sizeEnabled = document.getElementById('varian1').checked;
+        if(sizeEnabled){
+            for(let i=1;i<=5;i++){
+                const sizeEl = document.getElementById('SIZE'+i);
+                const priceEl = document.getElementById('harga-size'+i);
+                if(sizeEl && sizeEl.value.trim()){
+                    sizes.push({
+                        size: sizeEl.value.trim(),
+                        price: priceEl ? priceEl.value.trim() : '0'
+                    });
+                }
+            }
+        }
+
+        // colors (only if varian2 checked)
+        const colors = [];
+        const colorEnabled = document.getElementById('varian2').checked;
+        if(colorEnabled){
+            for(let i=1;i<=5;i++){
+                const colorEl = document.getElementById('War'+i);
+                if(colorEl && colorEl.value.trim()){
+                    colors.push(colorEl.value.trim());
+                }
+            }
+        }
+
+        const price = document.getElementById('harga').value.trim();
+        const discount = document.getElementById('hargapromo').value.trim();
+        const hasDiscount = document.getElementById('harga-promo').checked && discount !== '';
+
+        // Build output exactly as example
+        let output = '';
+
+        // productPhoto
+        if(images.length > 0){
+            output += '<div class="productPhoto">\n';
+            images.forEach((url, idx) => {
+                output += `<a href="${url}"><img alt="Gambar Produk ${idx+1}" src="${url}"/></a>`;
+            });
+            output += '\n</div>\n';
+        }
+
+        output += '<div class="productDetail" data-stock="on">\n';
+
+        // productPrice
+        if(price){
+            let discountAttr = hasDiscount ? ` data-discount-percent="${discount}"` : '';
+            output += `<div class="productPrice"${discountAttr}>${price}</div>\n`;
+        }
+
+        // Ukuran
+        if(sizes.length && sizeEnabled){
+            output += '<ul class="productOption" id="Ukuran">';
+            sizes.forEach(s => {
+                output += `<li data-price="${s.price}">${s.size}</li>`;
+            });
+            output += '</ul>\n';
+        }
+
+        // Warna
+        if(colors.length && colorEnabled){
+            output += '<ul class="productOption" id="Warna">';
+            colors.forEach(c => {
+                // id and content are the color name
+                output += `<li id="${c}">${c}</li>`;
+            });
+            output += '</ul>\n';
+        }
+
+        // detailDescription (main description)
+        if(desc){
+            output += `<div class="detailDescription">${desc.replace(/\n/g, '<br/>\n')}</div>\n`;
+        }
+
+        // detailInformasi (additional info)
+        if(desc2){
+            output += `<div class="detailInformasi">${desc2}</div>\n`;
+        }
+
+        output += '</div>'; // close productDetail
+
+        document.getElementById('htmloutput').value = output;
+    });
+
+    // Copy button functionality
+    document.getElementById('copyBtn').addEventListener('click', function(){
+        const outputTextarea = document.getElementById('htmloutput');
+        outputTextarea.select();
+        document.execCommand('copy');
+        alert('Code copied to clipboard!');
+    });
+
+    // Auto-resize textareas
+    document.querySelectorAll('textarea').forEach(ta => {
+        ta.addEventListener('input', function(){
+            this.style.height = 'auto';
+            this.style.height = this.scrollHeight + 'px';
+        });
+    });
+    console.log('Nstore Product Generator ready – exact output format.');
+</script>
+</body>
+</html>
